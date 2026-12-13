@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contestant Login | SYS.ADMIN SHOWDOWN</title>
+<style>
+:root{--bg:#070511;--card:#120c24;--panel:#181130;--text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--pink:#f472b6;--green:#10b981;--rose:#fb7185;--border:rgba(168,85,247,.36)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 12% 10%,rgba(168,85,247,.15),transparent 36%),radial-gradient(circle at 88% 85%,rgba(20,184,166,.12),transparent 40%),#070511;color:var(--text);font-family:Arial,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:18px}
+header{width:100%;max-width:850px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.02em}.brand span{color:var(--pink)}
+.tag{font-size:10px;color:var(--cyan);letter-spacing:.14em;font-weight:800}
+.hud{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#100b20;border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px}
+main{width:100%;max-width:680px;margin:auto}
+.card{background:linear-gradient(180deg,rgba(20,13,38,.97),rgba(13,9,26,.99));border:1px solid var(--border);border-radius:22px;padding:28px;box-shadow:0 24px 60px #0009}
+.center{text-align:center}.episode{display:inline-block;background:#581c875c;border:1px solid #f472b659;color:#f5d0fe;border-radius:99px;padding:7px 14px;font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:18px}
+h1,h2{font-weight:900;line-height:1.15;margin:8px 0 16px}h1{font-size:34px}h2{font-size:26px}.cyan{color:var(--cyan)}.pink{color:#f43f5e}
+p{color:#cbd5e1;line-height:1.6;margin:10px 0 20px}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #a855f755;background:#0f0a1f;color:white;font-size:14px}
+button,.button{display:inline-block;border:0;border-radius:10px;padding:13px 20px;background:linear-gradient(180deg,#34d399,#10b981);color:#042f24;font-weight:900;text-decoration:none;cursor:pointer;margin:6px 5px 0 0}
+.secondary{background:#181130;border:1px solid #94a3b840;color:#e2e8f0}.danger{background:#7f1d1d;color:white}
+.error{color:#fb7185;font-weight:700;min-height:18px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.feature{background:#181130;border:1px solid #94a3b829;padding:14px;border-radius:12px;text-align:left}.feature b{display:block;margin:6px 0}.feature small{color:var(--muted);line-height:1.4}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}.timer{color:#fbbf24;font-weight:800}.progress{height:5px;background:#33415588;border-radius:9px;overflow:hidden;margin-bottom:22px}.fill{height:100%;background:linear-gradient(90deg,#ec4899,#f43f5e)}
+.question{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:20px}
+.options{display:grid;gap:10px}.option{width:100%;text-align:left;background:#17102d;border:1px solid #94a3b829;color:#e2e8f0;padding:14px;border-radius:12px;font-size:14px}.option:disabled{cursor:default}.option.correct{background:#064e3b;border-color:#10b981;color:white}.option.wrong{background:#881337;border-color:#fb7185;color:white}
+.banner{display:none;margin-top:18px;padding:16px;border-radius:12px;background:#064e3b66;border:1px solid #10b98188}.banner.show{display:block}.banner.bad{background:#88133766;border-color:#fb718588}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #94a3b833}th{color:var(--cyan)}
+footer{color:#475569;font-size:10px;letter-spacing:.12em;text-align:center;margin:24px 0 6px}
+@media(max-width:600px){.card{padding:20px 16px}h1{font-size:28px}.grid{grid-template-columns:1fr}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><div class="tag">LIVE BROADCAST // V2.0.26</div><div class="brand">SYS.ADMIN <span>SHOWDOWN</span></div></div><div class="hud" id="headerHud"></div></header>
+<main><section class="card">
+<div class="center"><span class="episode">CONTESTANT CHECK-IN // 3RD YEAR IS</span><div style="font-size:38px">🪪 💻 ⚡</div>
+<h1>Contestant <span class="cyan">Login</span></h1><p>Enter your name and section or student ID to step onto the SYS.ADMIN SHOWDOWN stage.</p></div>
+<form id="loginForm"><label for="playerName">Contestant Name</label><input id="playerName" required placeholder="e.g. Alex Rivera">
+<label for="section">Section / Student ID (Optional)</label><input id="section" placeholder="e.g. BSIS-3A">
+<div class="error" id="error"></div><button type="submit">Continue to Show →</button><button class="secondary" type="button" id="guest">Quick Guest Login</button>
+</form></section></main>
+<footer>SYS.ADMIN SHOWDOWN // INFORMATION SYSTEMS QUIZ</footer>
+<script>
+const STORE="sysAdminShowdown";
+function getData(){try{return JSON.parse(localStorage.getItem(STORE))||{history:[]}}catch(e){return {history:[]}}}
+function saveData(d){localStorage.setItem(STORE,JSON.stringify(d))}
+function go(file){location.href=file}
+
+document.getElementById("loginForm").addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("playerName").value.trim();if(!name){document.getElementById("error").textContent="Please enter your name.";return;}const d=getData();d.player={name,section:document.getElementById("section").value.trim()};saveData(d);go("start.html")});
+document.getElementById("guest").onclick=()=>{const d=getData();d.player={name:"Guest Admin",section:"3RD YEAR IS"};saveData(d);go("start.html")};
+
+</script>
+</body></html>
